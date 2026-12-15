@@ -196,6 +196,7 @@
 
   <!-- Fixed Top-Left Three-Line Hamburger Button -->
   <button
+    type="button"
     id="menu-toggle-btn"
     onclick="openDrawer()"
     aria-label="Open Navigation Menu"
@@ -224,6 +225,7 @@
       <div class="flex items-center justify-between border-b border-[#222222] pb-4">
         <span class="font-blocky text-xl tracking-wider uppercase text-white">HYVI</span>
         <button
+          type="button"
           onclick="closeDrawer()"
           aria-label="Close Navigation Menu"
           class="w-8 h-8 rounded-lg bg-[#1a1a1a] hover:bg-[#262626] border border-[#2e2e2e] flex items-center justify-center text-neutral-300 hover:text-white transition-colors cursor-pointer"
@@ -237,6 +239,7 @@
       <!-- Navigation Tabs -->
       <nav class="flex flex-col space-y-2">
         <button
+          type="button"
           onclick="navigateTo('about')"
           data-tab="about"
           class="drawer-tab-btn active w-full text-left px-4 py-3 rounded-r-xl font-mono text-sm tracking-wide cursor-pointer"
@@ -244,6 +247,7 @@
           About
         </button>
         <button
+          type="button"
           onclick="navigateTo('interests')"
           data-tab="interests"
           class="drawer-tab-btn w-full text-left px-4 py-3 rounded-r-xl font-mono text-sm tracking-wide cursor-pointer"
@@ -251,6 +255,7 @@
           Interests
         </button>
         <button
+          type="button"
           onclick="navigateTo('skills')"
           data-tab="skills"
           class="drawer-tab-btn w-full text-left px-4 py-3 rounded-r-xl font-mono text-sm tracking-wide cursor-pointer"
@@ -258,6 +263,7 @@
           Skills
         </button>
         <button
+          type="button"
           onclick="navigateTo('builds')"
           data-tab="builds"
           class="drawer-tab-btn w-full text-left px-4 py-3 rounded-r-xl font-mono text-sm tracking-wide cursor-pointer"
@@ -282,22 +288,24 @@
 
     <!-- =========================================================
          HERO BANNER + HYVI HEADER
-         EDITABLE BANNER INSTRUCTIONS:
-         1. Paste your image URL or local file path inside src="" on the <img> below.
-         2. Remove "hidden" from the <img> class attribute.
+         HOW TO USE YOUR OWN CUSTOM BANNER IMAGE:
+         1. Uncomment the <img> tag below (remove the <!-- and --> around it).
+         2. Paste your image URL or local filename (e.g., "banner.jpg") inside src="".
          3. Add "hidden" to the <div id="default-banner-art"> class attribute.
          ========================================================= -->
     <header class="mono-card overflow-hidden">
       <!-- Large Expressive Banner Container -->
       <div class="relative h-56 sm:h-72 md:h-80 w-full bg-[#111111] overflow-hidden group">
 
-        <!-- EDITABLE BANNER IMAGE -->
+        <!-- EDITABLE BANNER IMAGE (Uncomment and set src="" to replace default artwork) -->
+        <!--
         <img
           id="hero-banner-img"
-          src=""
+          src="YOUR_BANNER_IMAGE_URL_OR_FILE.jpg"
           alt="HYVI Personal Banner"
-          class="hidden w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
+          class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
         />
+        -->
 
         <!-- Default Monochrome Botanical & Minimalist Landscape Artwork -->
         <div id="default-banner-art" class="w-full h-full relative bg-gradient-to-br from-[#1f1f1f] via-[#121212] to-[#080808] flex items-center justify-center overflow-hidden">
@@ -370,7 +378,7 @@
                 Welcome to <span class="text-white font-semibold">HYVI</span> — a minimal digital corner built around clean design, nature, and late-night experiments.
               </p>
               <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
-                I keep my real identity private and let my projects do the talking. Whether I am sketching interface concepts, tending to indoor plants, or testing new code ideas, I enjoy keeping things simple, calm, and intentional. This card automatically grows as you add more paragraphs or longer stories here.
+                Keeping my real identity private lets my projects and ideas speak for themselves. Whether sketching interface layouts, tending to indoor plants, or testing new code concepts, the goal is always to keep things calm, intentional, and simple. This card stretches automatically to fit however much you decide to write here.
               </p>
             </div>
 
@@ -394,7 +402,7 @@
 
           <div class="mono-card p-6 sm:p-8 space-y-4">
             <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
-              Write whatever you want here. You can change the blocky title above from EMPTY to anything you like, and add as many paragraphs as you need—the card stretches automatically to fit your text.
+              Write whatever you want here. You can rename the blocky heading above from EMPTY to any title you like, and add as many paragraphs as you need—the card expands vertically to fit your text.
             </p>
           </div>
         </div>
@@ -409,7 +417,7 @@
 
           <div class="mono-card p-6 sm:p-8 space-y-4">
             <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
-              Use this space for notes, thoughts, a longer story, or anything else you want visitors to read. Just edit this paragraph directly inside the HTML file.
+              Use this space for notes, thoughts, a longer story, or anything else you want visitors to read. Edit this paragraph directly inside the HTML file.
             </p>
           </div>
         </div>
@@ -424,11 +432,127 @@
 
           <div class="mono-card p-6 sm:p-8 space-y-4">
             <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
-              Another clean expandable block ready for your custom title and text. Add more &lt;p&gt; tags inside this card whenever you want to write longer entries.
+              Another clean expandable block ready for your custom title and text. Add extra &lt;p&gt; tags inside this card whenever you want to write longer entries.
             </p>
           </div>
         </div>
       </section>
+
+      <!-- 2. INTERESTS SECTION -->
+      <section id="panel-interests" class="tab-panel space-y-6">
+        <div class="flex items-center justify-between border-b border-[#262626] pb-3">
+          <h2 class="font-blocky text-2xl sm:text-3xl tracking-wide uppercase text-white">Interests</h2>
+          <span class="text-xs font-mono text-neutral-500">things that inspire</span>
+        </div>
+
+        <!-- EDITABLE INTERESTS CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="mono-card p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#1f1f1f] border border-[#303030] flex items-center justify-center text-neutral-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white">Nature &amp; Indoor Plants</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Collecting indoor foliage, quiet walks after rain, and bringing organic calm into minimal digital spaces.
+            </p>
+          </div>
+
+          <div class="mono-card p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#1f1f1f] border border-[#303030] flex items-center justify-center text-neutral-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white">Minimalist Design</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Sharp typography, balanced spacing, and monochrome interfaces built without unnecessary visual clutter.
+            </p>
+          </div>
+
+          <div class="mono-card p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#1f1f1f] border border-[#303030] flex items-center justify-center text-neutral-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white">Late-Night Coding</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Experimenting with clean logic, small console tools, and self-contained web builds from scratch.
+            </p>
+          </div>
+
+          <div class="mono-card p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#1f1f1f] border border-[#303030] flex items-center justify-center text-neutral-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white">Ambient Music</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Instrumental playlists, rain soundscapes, and low-tempo beats designed for deep focus sessions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SKILLS SECTION (Text-Based, Editable in Code, No Percentage Bars) -->
+      <section id="panel-skills" class="tab-panel space-y-6">
+        <div class="flex items-center justify-between border-b border-[#262626] pb-3">
+          <h2 class="font-blocky text-2xl sm:text-3xl tracking-wide uppercase text-white">Skills</h2>
+          <span class="text-xs font-mono text-neutral-500">current focus</span>
+        </div>
+
+        <!-- =========================================================
+             EDITABLE SKILLS & CURRENT FOCUS TEXT BLOCKS
+             Edit the headings and paragraphs below directly in the code
+             to write what you are currently doing, learning, or exploring.
+             ========================================================= -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- EDITABLE BLOCK 1 -->
+          <div class="mono-card p-6 sm:p-7 space-y-3">
+            <span class="text-xs font-mono uppercase tracking-widest text-neutral-500">// Currently Doing</span>
+            <h3 class="text-lg font-semibold text-white">Web Design &amp; Frontend</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Currently building clean, responsive web pages with HTML, Tailwind CSS, and JavaScript, focusing on smooth motion and minimal monochrome layouts.
+            </p>
+          </div>
+
+          <!-- EDITABLE BLOCK 2 -->
+          <div class="mono-card p-6 sm:p-7 space-y-3">
+            <span class="text-xs font-mono uppercase tracking-widest text-neutral-500">// Learning</span>
+            <h3 class="text-lg font-semibold text-white">C# &amp; Logic Programming</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Practicing problem-solving, loops, and structured logic in C# while creating small console utilities and sharpening core fundamentals.
+            </p>
+          </div>
+
+          <!-- EDITABLE BLOCK 3 -->
+          <div class="mono-card p-6 sm:p-7 space-y-3">
+            <span class="text-xs font-mono uppercase tracking-widest text-neutral-500">// Exploring</span>
+            <h3 class="text-lg font-semibold text-white">UI Layout &amp; Visual Motion</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Experimenting with typography, subtle transitions, and custom SVG botanical illustrations to make simple interfaces feel alive.
+            </p>
+          </div>
+
+          <!-- EDITABLE BLOCK 4 -->
+          <div class="mono-card p-6 sm:p-7 space-y-3">
+            <span class="text-xs font-mono uppercase tracking-widest text-neutral-500">// Next Up</span>
+            <h3 class="text-lg font-semibold text-white">Creative Side Projects</h3>
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Putting together small tools, interactive canvases, and personal experiments at a steady pace without overcomplicating things.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- 4. BUILDS SECTION (With Embedded Editable Source Files) -->
       <section id="panel-builds" class="tab-panel space-y-6">
         <div class="flex items-center justify-between border-b border-[#262626] pb-3">
@@ -438,8 +562,10 @@
 
         <!-- =========================================================
              HOW TO ADD OR EDIT YOUR OWN FILES IN BUILDS:
-             1. Change the filename inside data-filename="Program.cs" and the badge text.
-             2. Paste your raw code inside the <code id="code-build-X">...</code> tag.
+             1. Update the file badge text (e.g., Program.cs) and download filename.
+             2. Paste your code inside <code id="code-build-X">...</code>.
+             3. TIP: Replace "<" with "&lt;" and ">" with "&gt;" inside your
+                code snippet so C# generics like List<string> never break HTML.
              ========================================================= -->
         <div class="space-y-5">
 
@@ -459,18 +585,21 @@
               <!-- File Action Buttons -->
               <div class="flex flex-wrap items-center gap-2">
                 <button
+                  type="button"
                   onclick="toggleFileViewer('viewer-build-1', this)"
                   class="px-3.5 py-1.5 rounded-lg bg-[#1e1e1e] hover:bg-[#2a2a2a] border border-[#333333] text-xs font-mono text-white transition-colors cursor-pointer"
                 >
                   View File
                 </button>
                 <button
+                  type="button"
                   onclick="copyBuildCode('code-build-1', this)"
                   class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
                 >
                   Copy Code
                 </button>
                 <button
+                  type="button"
                   onclick="downloadBuildFile('code-build-1', 'Program.cs')"
                   class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
                 >
@@ -480,7 +609,7 @@
             </div>
 
             <p class="text-sm text-neutral-400 leading-relaxed">
-              A lightweight terminal task tracker built in C# for organizing daily study goals cleanly. Click "View File" to inspect or copy the source code.
+              A lightweight terminal task tracker built in C# for organizing daily study goals cleanly. Click "View File" to inspect, copy, or download the source code.
             </p>
 
             <!-- Collapsible Monochrome Code Viewer -->
@@ -545,18 +674,21 @@ namespace MonoTask
 
               <div class="flex flex-wrap items-center gap-2">
                 <button
+                  type="button"
                   onclick="toggleFileViewer('viewer-build-2', this)"
                   class="px-3.5 py-1.5 rounded-lg bg-[#1e1e1e] hover:bg-[#2a2a2a] border border-[#333333] text-xs font-mono text-white transition-colors cursor-pointer"
                 >
                   View File
                 </button>
                 <button
+                  type="button"
                   onclick="copyBuildCode('code-build-2', this)"
                   class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
                 >
                   Copy Code
                 </button>
                 <button
+                  type="button"
                   onclick="downloadBuildFile('code-build-2', 'note.js')"
                   class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
                 >
@@ -606,18 +738,21 @@ function loadNote() {
 
               <div class="flex flex-wrap items-center gap-2">
                 <button
+                  type="button"
                   onclick="toggleFileViewer('viewer-build-3', this)"
                   class="px-3.5 py-1.5 rounded-lg bg-[#1e1e1e] hover:bg-[#2a2a2a] border border-[#333333] text-xs font-mono text-white transition-colors cursor-pointer"
                 >
                   View File
                 </button>
                 <button
+                  type="button"
                   onclick="copyBuildCode('code-build-3', this)"
                   class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
                 >
                   Copy Code
                 </button>
                 <button
+                  type="button"
                   onclick="downloadBuildFile('code-build-3', 'leaf.svg')"
                   class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
                 >
@@ -647,67 +782,6 @@ function loadNote() {
         </div>
       </section>
 
-      <!-- 4. BUILDS SECTION (Kept Clean, All Dates Removed) -->
-      <section id="panel-builds" class="tab-panel space-y-6">
-        <div class="flex items-center justify-between border-b border-[#262626] pb-3">
-          <h2 class="font-blocky text-2xl sm:text-3xl tracking-wide uppercase text-white">Builds</h2>
-          <span class="text-xs font-mono text-neutral-500">selected projects</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Build 1 -->
-          <div class="mono-card p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="text-xs font-mono text-neutral-500">
-                <span>WEB APP</span>
-              </div>
-              <h3 class="text-lg font-bold text-white">FernNote</h3>
-              <p class="text-sm text-neutral-400 leading-relaxed">
-                A distraction-free monochrome markdown notepad with ambient rain audio and local auto-save.
-              </p>
-            </div>
-            <div class="flex gap-2 text-[11px] font-mono text-neutral-400">
-              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">HTML</span>
-              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">JS</span>
-            </div>
-          </div>
-
-          <!-- Build 2 -->
-          <div class="mono-card p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="text-xs font-mono text-neutral-500">
-                <span>CLI TOOL</span>
-              </div>
-              <h3 class="text-lg font-bold text-white">MonoTask</h3>
-              <p class="text-sm text-neutral-400 leading-relaxed">
-                A lightweight terminal task tracker built in C# for organizing daily study goals cleanly.
-              </p>
-            </div>
-            <div class="flex gap-2 text-[11px] font-mono text-neutral-400">
-              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">C#</span>
-              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">Console</span>
-            </div>
-          </div>
-
-          <!-- Build 3 -->
-          <div class="mono-card p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-2">
-              <div class="text-xs font-mono text-neutral-500">
-                <span>EXPERIMENT</span>
-              </div>
-              <h3 class="text-lg font-bold text-white">Botanica Canvas</h3>
-              <p class="text-sm text-neutral-400 leading-relaxed">
-                Procedural SVG leaf generator that creates unique minimalist plant silhouettes on every click.
-              </p>
-            </div>
-            <div class="flex gap-2 text-[11px] font-mono text-neutral-400">
-              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">SVG</span>
-              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">Canvas</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
     </main>
 
   </div>
@@ -731,6 +805,7 @@ function loadNote() {
     const typedElement = document.getElementById("typed-text");
 
     function typeLoop() {
+      if (!typedElement) return;
       const currentPhrase = phrases[phraseIndex];
 
       if (isDeleting) {
@@ -762,13 +837,13 @@ function loadNote() {
     const navBackdrop = document.getElementById("nav-backdrop");
 
     function openDrawer() {
-      navDrawer.classList.add("open");
-      navBackdrop.classList.add("open");
+      if (navDrawer) navDrawer.classList.add("open");
+      if (navBackdrop) navBackdrop.classList.add("open");
     }
 
     function closeDrawer() {
-      navDrawer.classList.remove("open");
-      navBackdrop.classList.remove("open");
+      if (navDrawer) navDrawer.classList.remove("open");
+      if (navBackdrop) navBackdrop.classList.remove("open");
     }
 
     function navigateTo(tabName) {
@@ -808,7 +883,7 @@ function loadNote() {
     });
 
     // =========================================================
-    // 2B. BUILDS FILE VIEWER, COPY & DOWNLOAD HELPERS
+    // 3. BUILDS FILE VIEWER, COPY & DOWNLOAD HELPERS
     // =========================================================
     function toggleFileViewer(viewerId, buttonEl) {
       const viewer = document.getElementById(viewerId);
@@ -866,5 +941,92 @@ function loadNote() {
     }
 
     // =========================================================
-    // 3. SUBTLE DRIFTING BOTANICAL LEAVES CANVAS
-// ... existing code ... -->
+    // 4. SUBTLE DRIFTING BOTANICAL LEAVES CANVAS
+    // =========================================================
+    const canvas = document.getElementById("botanical-canvas");
+    const ctx = canvas ? canvas.getContext("2d") : null;
+    let leaves = [];
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initLeaves();
+    });
+
+    class LeafParticle {
+      constructor() {
+        this.reset(true);
+      }
+
+      reset(initial = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : -20;
+        this.size = Math.random() * 6 + 4;
+        this.speedY = Math.random() * 0.45 + 0.2;
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.angle = Math.random() * Math.PI * 2;
+        this.spin = (Math.random() - 0.5) * 0.015;
+        this.opacity = Math.random() * 0.14 + 0.05;
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.angle) * 0.25;
+        this.angle += this.spin;
+
+        if (this.y > canvas.height + 20) {
+          this.reset(false);
+        }
+      }
+
+      draw() {
+        if (!ctx) return;
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        ctx.fillStyle = `rgba(220, 220, 220, ${this.opacity})`;
+
+        // Draw minimal leaf silhouette
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size);
+        ctx.quadraticCurveTo(this.size * 0.8, 0, 0, this.size);
+        ctx.quadraticCurveTo(-this.size * 0.8, 0, 0, -this.size);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function initLeaves() {
+      if (!canvas) return;
+      leaves = [];
+      const count = Math.min(Math.floor(canvas.width / 45), 28);
+      for (let i = 0; i < count; i++) {
+        leaves.push(new LeafParticle());
+      }
+    }
+
+    function animateLeaves() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < leaves.length; i++) {
+        leaves[i].update();
+        leaves[i].draw();
+      }
+      requestAnimationFrame(animateLeaves);
+    }
+
+    // Start animations once DOM and resources are ready
+    window.addEventListener("load", () => {
+      resizeCanvas();
+      initLeaves();
+      animateLeaves();
+      typeLoop();
+    });
+  </script>
+</body>
+</html>
