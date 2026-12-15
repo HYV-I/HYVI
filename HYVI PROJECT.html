@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYVI // Personal Space</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, JetBrains Mono & Archivo Black (Blocky Headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            blocky: ['"Archivo Black"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Unified Monochrome Black, Gray & White Palette */
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-card: #141414;
+      --bg-card-hover: #1a1a1a;
+      --border-subtle: #262626;
+      --border-strong: #404040;
+      --text-primary: #f5f5f5;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    /* Subtle Drifting Botanical Leaf Canvas */
+    #botanical-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Sleek Monochrome Cards */
+    .mono-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .mono-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      background-color: var(--bg-card-hover);
+    }
+
+    /* Gentle Botanical Plant Sway Animation */
+    @keyframes swaySlow {
+      0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+      50% { transform: rotate(2.5deg) translateY(-3px); }
+    }
+
+    @keyframes swayReverse {
+      0%, 100% { transform: rotate(2deg) translateY(0px); }
+      50% { transform: rotate(-2.5deg) translateY(-2px); }
+    }
+
+    .plant-sway {
+      transform-origin: bottom center;
+      animation: swaySlow 7s ease-in-out infinite;
+    }
+
+    .plant-sway-alt {
+      transform-origin: bottom right;
+      animation: swayReverse 8.5s ease-in-out infinite;
+    }
+
+    /* Typing Cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #f5f5f5;
+      margin-left: 4px;
+      vertical-align: text-bottom;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Interactive Tab Panel Transition */
+    .tab-panel {
+      display: none;
+      animation: panelFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Slide-Out Left Drawer & Backdrop */
+    #nav-drawer {
+      transform: translateX(-100%);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    #nav-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    #nav-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Drawer Tab Button Styling */
+    .drawer-tab-btn {
+      color: var(--text-secondary);
+      border-left: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-tab-btn:hover {
+      color: var(--text-primary);
+      background-color: #191919;
+    }
+
+    .drawer-tab-btn.active {
+      color: #ffffff;
+      background-color: #1d1d1d;
+      border-left-color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333333;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #525252;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-white selection:text-black">
+
+  <!-- Background Drifting Botanical Leaves -->
+  <canvas id="botanical-canvas"></canvas>
+
+  <!-- Fixed Top-Left Three-Line Hamburger Button -->
+  <button
+    id="menu-toggle-btn"
+    onclick="openDrawer()"
+    aria-label="Open Navigation Menu"
+    class="fixed top-5 left-5 z-40 w-11 h-11 rounded-xl bg-[#141414]/90 hover:bg-[#1f1f1f] border border-[#2a2a2a] hover:border-[#454545] backdrop-blur-md flex flex-col items-center justify-center gap-1.5 transition-all cursor-pointer shadow-lg"
+  >
+    <span class="block w-5 h-[2px] bg-white rounded-full"></span>
+    <span class="block w-5 h-[2px] bg-white rounded-full"></span>
+    <span class="block w-5 h-[2px] bg-white rounded-full"></span>
+  </button>
+
+  <!-- Backdrop Overlay When Left Drawer Is Open -->
+  <div
+    id="nav-backdrop"
+    onclick="closeDrawer()"
+    class="fixed inset-0 z-40 bg-black/70 backdrop-blur-xs"
+  ></div>
+
+  <!-- Left-Side Slide-Out Navigation Drawer -->
+  <aside
+    id="nav-drawer"
+    aria-label="Primary Navigation"
+    class="fixed top-0 left-0 bottom-0 z-50 w-64 sm:w-72 bg-[#111111] border-r border-[#262626] p-6 flex flex-col justify-between shadow-2xl"
+  >
+    <div class="space-y-8">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between border-b border-[#222222] pb-4">
+        <span class="font-blocky text-xl tracking-wider uppercase text-white">HYVI</span>
+        <button
+          onclick="closeDrawer()"
+          aria-label="Close Navigation Menu"
+          class="w-8 h-8 rounded-lg bg-[#1a1a1a] hover:bg-[#262626] border border-[#2e2e2e] flex items-center justify-center text-neutral-300 hover:text-white transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex flex-col space-y-2">
+        <button
+          onclick="navigateTo('about')"
+          data-tab="about"
+          class="drawer-tab-btn active w-full text-left px-4 py-3 rounded-r-xl font-mono text-sm tracking-wide cursor-pointer"
+        >
+          About
+        </button>
+        <button
+          onclick="navigateTo('interests')"
+          data-tab="interests"
+          class="drawer-tab-btn w-full text-left px-4 py-3 rounded-r-xl font-mono text-sm tracking-wide cursor-pointer"
+        >
+          Interests
+        </button>
+        <button
+          onclick="navigateTo('skills')"
+          data-tab="skills"
+          class="drawer-tab-btn w-full text-left px-4 py-3 rounded-r-xl font-mono text-sm tracking-wide cursor-pointer"
+        >
+          Skills
+        </button>
+        <button
+          onclick="navigateTo('builds')"
+          data-tab="builds"
+          class="drawer-tab-btn w-full text-left px-4 py-3 rounded-r-xl font-mono text-sm tracking-wide cursor-pointer"
+        >
+          Builds
+        </button>
+      </nav>
+    </div>
+
+    <!-- Subtle Botanical Line Accent in Drawer -->
+    <div class="pt-4 border-t border-[#1f1f1f] flex items-center justify-between text-neutral-600">
+      <span class="text-xs font-mono uppercase tracking-widest">Navigation</span>
+      <svg class="w-5 h-5 text-neutral-500 plant-sway" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      </svg>
+    </div>
+  </aside>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-20 sm:pt-14 pb-16 space-y-8">
+
+    <!-- =========================================================
+         HERO BANNER + HYVI HEADER
+         EDITABLE BANNER INSTRUCTIONS:
+         1. Paste your image URL or local file path inside src="" on the <img> below.
+         2. Remove "hidden" from the <img> class attribute.
+         3. Add "hidden" to the <div id="default-banner-art"> class attribute.
+         ========================================================= -->
+    <header class="mono-card overflow-hidden">
+      <!-- Large Expressive Banner Container -->
+      <div class="relative h-56 sm:h-72 md:h-80 w-full bg-[#111111] overflow-hidden group">
+
+        <!-- EDITABLE BANNER IMAGE -->
+        <img
+          id="hero-banner-img"
+          src=""
+          alt="HYVI Personal Banner"
+          class="hidden w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
+        />
+
+        <!-- Default Monochrome Botanical & Minimalist Landscape Artwork -->
+        <div id="default-banner-art" class="w-full h-full relative bg-gradient-to-br from-[#1f1f1f] via-[#121212] to-[#080808] flex items-center justify-center overflow-hidden">
+          <!-- Subtle Grid Lines -->
+          <div class="absolute inset-0 opacity-[0.07]" style="background-image: linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px); background-size: 36px 36px;"></div>
+
+          <!-- Abstract Monochrome Moon Glow -->
+          <div class="w-40 h-40 sm:w-52 sm:h-52 rounded-full bg-gradient-to-b from-white/15 to-transparent blur-sm border border-white/10 -translate-y-4"></div>
+
+          <!-- Left Botanical Monstera & Fern SVG Silhouette -->
+          <svg class="plant-sway absolute -bottom-2 -left-4 w-44 h-44 sm:w-60 sm:h-60 text-neutral-300/20 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+            <path d="M25,195 C30,140 55,95 95,55 C75,85 65,115 62,145 C80,120 105,100 135,90 C105,110 85,135 72,165 C95,150 120,142 148,142 C115,155 88,172 68,195 Z" />
+            <path d="M5,195 C8,155 18,120 42,88 C32,115 28,140 30,165 C42,145 58,128 78,118 C58,136 45,156 38,180 Z" opacity="0.65" />
+          </svg>
+
+          <!-- Right Botanical Leaves SVG Silhouette -->
+          <svg class="plant-sway-alt absolute -bottom-3 -right-4 w-48 h-48 sm:w-64 sm:h-64 text-white/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+            <path d="M175,195 C165,135 135,85 88,45 C112,78 125,110 130,142 C108,115 80,96 48,88 C82,108 106,132 120,162 C94,148 66,142 36,144 C72,156 102,174 124,195 Z" />
+            <circle cx="135" cy="52" r="3" opacity="0.5" />
+            <circle cx="65" cy="64" r="2" opacity="0.4" />
+          </svg>
+
+          <!-- Subtle Banner Motto Overlay -->
+          <span class="absolute bottom-4 left-6 text-[11px] font-mono uppercase tracking-[0.25em] text-neutral-500 select-none">
+            // quiet space • nature &amp; code
+          </span>
+        </div>
+
+        <!-- Dark Gradient Fade at Bottom of Banner for Readability -->
+        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#141414] to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- HYVI Identity & Dynamic Typewriter Bar -->
+      <div class="px-6 sm:px-8 pb-7 pt-2 relative">
+        <div class="space-y-2">
+          <!-- Bold HYVI Title -->
+          <h1 class="font-blocky text-4xl sm:text-5xl tracking-wider text-white uppercase">
+            HYVI
+          </h1>
+
+          <!-- Varied Dynamic Typewriter Line -->
+          <div class="text-base sm:text-lg font-mono text-neutral-300 min-h-[1.75rem]">
+            <span id="typed-text"></span><span class="typing-cursor"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         CONTENT SECTIONS (Switched via Left Hamburger Drawer)
+         ========================================================= -->
+    <main id="content-area" class="min-h-[340px]">
+
+      <!-- 1. ABOUT SECTION -->
+      <section id="panel-about" class="tab-panel active space-y-8">
+        <!-- Main ABOUT Block -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#262626] pb-3">
+            <h2 class="font-blocky text-2xl sm:text-3xl tracking-wide uppercase text-white">About</h2>
+            <!-- Minimal Leaf SVG Icon -->
+            <svg class="w-6 h-6 text-neutral-400 plant-sway" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" />
+            </svg>
+          </div>
+
+          <!-- EDITABLE ABOUT CARD: Expands vertically to fit any text length -->
+          <div class="mono-card p-6 sm:p-8 flex flex-col justify-between space-y-5 relative">
+            <div class="space-y-4">
+              <p class="text-neutral-200 text-base sm:text-lg leading-relaxed">
+                Welcome to <span class="text-white font-semibold">HYVI</span> — a minimal digital corner built around clean design, nature, and late-night experiments.
+              </p>
+              <p class="text-neutral-400 text-sm sm:text-base leading-relaxed">
+                I keep my real identity private and let my projects do the talking. Whether I am sketching interface concepts, tending to indoor plants, or testing new code ideas, I enjoy keeping things simple, calm, and intentional. This card automatically grows as you add more paragraphs or longer stories here.
+              </p>
+            </div>
+
+            <!-- Monochrome Tags (No Emojis) -->
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-3 py-1 rounded-lg bg-[#1d1d1d] border border-[#2e2e2e] text-xs font-mono text-neutral-300">Nature Lover</span>
+              <span class="px-3 py-1 rounded-lg bg-[#1d1d1d] border border-[#2e2e2e] text-xs font-mono text-neutral-300">Minimalist</span>
+              <span class="px-3 py-1 rounded-lg bg-[#1d1d1d] border border-[#2e2e2e] text-xs font-mono text-neutral-300">Night Thinker</span>
+              <span class="px-3 py-1 rounded-lg bg-[#1d1d1d] border border-[#2e2e2e] text-xs font-mono text-neutral-300">Tinkerer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             EDITABLE EXTRA BLOCK 1 (Rename "EMPTY" & edit text below)
+             ========================================================= -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#262626] pb-3">
+            <h2 class="font-blocky text-2xl sm:text-3xl tracking-wide uppercase text-white">EMPTY</h2>
+          </div>
+
+          <div class="mono-card p-6 sm:p-8 space-y-4">
+            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
+              Write whatever you want here. You can change the blocky title above from EMPTY to anything you like, and add as many paragraphs as you need—the card stretches automatically to fit your text.
+            </p>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             EDITABLE EXTRA BLOCK 2 (Rename "EMPTY" & edit text below)
+             ========================================================= -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#262626] pb-3">
+            <h2 class="font-blocky text-2xl sm:text-3xl tracking-wide uppercase text-white">EMPTY</h2>
+          </div>
+
+          <div class="mono-card p-6 sm:p-8 space-y-4">
+            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
+              Use this space for notes, thoughts, a longer story, or anything else you want visitors to read. Just edit this paragraph directly inside the HTML file.
+            </p>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             EDITABLE EXTRA BLOCK 3 (Rename "EMPTY" & edit text below)
+             ========================================================= -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-[#262626] pb-3">
+            <h2 class="font-blocky text-2xl sm:text-3xl tracking-wide uppercase text-white">EMPTY</h2>
+          </div>
+
+          <div class="mono-card p-6 sm:p-8 space-y-4">
+            <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
+              Another clean expandable block ready for your custom title and text. Add more &lt;p&gt; tags inside this card whenever you want to write longer entries.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- 4. BUILDS SECTION (With Embedded Editable Source Files) -->
+      <section id="panel-builds" class="tab-panel space-y-6">
+        <div class="flex items-center justify-between border-b border-[#262626] pb-3">
+          <h2 class="font-blocky text-2xl sm:text-3xl tracking-wide uppercase text-white">Builds</h2>
+          <span class="text-xs font-mono text-neutral-500">selected projects &amp; files</span>
+        </div>
+
+        <!-- =========================================================
+             HOW TO ADD OR EDIT YOUR OWN FILES IN BUILDS:
+             1. Change the filename inside data-filename="Program.cs" and the badge text.
+             2. Paste your raw code inside the <code id="code-build-X">...</code> tag.
+             ========================================================= -->
+        <div class="space-y-5">
+
+          <!-- BUILD 1 (Includes Sample Program.cs File) -->
+          <div class="mono-card p-6 sm:p-7 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs font-mono text-neutral-500">CLI TOOL</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-[#1f1f1f] border border-[#303030] text-xs font-mono text-neutral-200">
+                    Program.cs
+                  </span>
+                </div>
+                <h3 class="text-xl font-bold text-white">MonoTask</h3>
+              </div>
+
+              <!-- File Action Buttons -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  onclick="toggleFileViewer('viewer-build-1', this)"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#1e1e1e] hover:bg-[#2a2a2a] border border-[#333333] text-xs font-mono text-white transition-colors cursor-pointer"
+                >
+                  View File
+                </button>
+                <button
+                  onclick="copyBuildCode('code-build-1', this)"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  Copy Code
+                </button>
+                <button
+                  onclick="downloadBuildFile('code-build-1', 'Program.cs')"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  Download
+                </button>
+              </div>
+            </div>
+
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              A lightweight terminal task tracker built in C# for organizing daily study goals cleanly. Click "View File" to inspect or copy the source code.
+            </p>
+
+            <!-- Collapsible Monochrome Code Viewer -->
+            <div id="viewer-build-1" class="hidden pt-2">
+              <div class="rounded-xl bg-[#0c0c0c] border border-[#262626] overflow-hidden">
+                <div class="px-4 py-2 bg-[#111111] border-b border-[#222222] flex items-center justify-between">
+                  <span class="text-xs font-mono text-neutral-400">Program.cs</span>
+                  <span class="text-[11px] font-mono text-neutral-600">C# Source</span>
+                </div>
+                <!-- EDITABLE FILE CONTENT: Paste your Program.cs code inside <code> below -->
+                <pre class="p-4 text-xs sm:text-sm font-mono text-neutral-200 overflow-x-auto leading-relaxed"><code id="code-build-1">using System;
+using System.Collections.Generic;
+
+namespace MonoTask
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            List&lt;string&gt; tasks = new List&lt;string&gt;();
+            Console.WriteLine("=== MONOTASK // HYVI ===");
+
+            while (true)
+            {
+                Console.Write("\nEnter a task (or type 'exit' to finish): ");
+                string input = Console.ReadLine() ?? "";
+
+                if (input.Trim().ToLower() == "exit")
+                    break;
+
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    tasks.Add(input.Trim());
+                    Console.WriteLine($"Added: {input.Trim()}");
+                }
+            }
+
+            Console.WriteLine("\nYour Tasks:");
+            for (int i = 0; i &lt; tasks.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {tasks[i]}");
+            }
+        }
+    }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- BUILD 2 (Editable Web File Example) -->
+          <div class="mono-card p-6 sm:p-7 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs font-mono text-neutral-500">WEB APP</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-[#1f1f1f] border border-[#303030] text-xs font-mono text-neutral-200">
+                    note.js
+                  </span>
+                </div>
+                <h3 class="text-xl font-bold text-white">FernNote</h3>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  onclick="toggleFileViewer('viewer-build-2', this)"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#1e1e1e] hover:bg-[#2a2a2a] border border-[#333333] text-xs font-mono text-white transition-colors cursor-pointer"
+                >
+                  View File
+                </button>
+                <button
+                  onclick="copyBuildCode('code-build-2', this)"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  Copy Code
+                </button>
+                <button
+                  onclick="downloadBuildFile('code-build-2', 'note.js')"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  Download
+                </button>
+              </div>
+            </div>
+
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              A distraction-free monochrome markdown notepad with local auto-save. Replace this file with any script or config file you want to showcase.
+            </p>
+
+            <div id="viewer-build-2" class="hidden pt-2">
+              <div class="rounded-xl bg-[#0c0c0c] border border-[#262626] overflow-hidden">
+                <div class="px-4 py-2 bg-[#111111] border-b border-[#222222] flex items-center justify-between">
+                  <span class="text-xs font-mono text-neutral-400">note.js</span>
+                  <span class="text-[11px] font-mono text-neutral-600">JavaScript</span>
+                </div>
+                <!-- EDITABLE FILE CONTENT: Paste your code inside <code> below -->
+                <pre class="p-4 text-xs sm:text-sm font-mono text-neutral-200 overflow-x-auto leading-relaxed"><code id="code-build-2">// Simple auto-saving notepad logic
+const STORAGE_KEY = "hyvi_fernnote_content";
+
+function saveNote(text) {
+  localStorage.setItem(STORAGE_KEY, text);
+  return "Saved locally.";
+}
+
+function loadNote() {
+  return localStorage.getItem(STORAGE_KEY) || "";
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- BUILD 3 (Editable Custom File Slot) -->
+          <div class="mono-card p-6 sm:p-7 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-xs font-mono text-neutral-500">EXPERIMENT</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-[#1f1f1f] border border-[#303030] text-xs font-mono text-neutral-200">
+                    leaf.svg
+                  </span>
+                </div>
+                <h3 class="text-xl font-bold text-white">Botanica Canvas</h3>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  onclick="toggleFileViewer('viewer-build-3', this)"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#1e1e1e] hover:bg-[#2a2a2a] border border-[#333333] text-xs font-mono text-white transition-colors cursor-pointer"
+                >
+                  View File
+                </button>
+                <button
+                  onclick="copyBuildCode('code-build-3', this)"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  Copy Code
+                </button>
+                <button
+                  onclick="downloadBuildFile('code-build-3', 'leaf.svg')"
+                  class="px-3.5 py-1.5 rounded-lg bg-[#181818] hover:bg-[#242424] border border-[#2b2b2b] text-xs font-mono text-neutral-300 hover:text-white transition-colors cursor-pointer"
+                >
+                  Download
+                </button>
+              </div>
+            </div>
+
+            <p class="text-sm text-neutral-400 leading-relaxed">
+              Minimalist botanical vector artwork and procedural silhouette experiments. Swap in any file extension or code snippet directly in the HTML.
+            </p>
+
+            <div id="viewer-build-3" class="hidden pt-2">
+              <div class="rounded-xl bg-[#0c0c0c] border border-[#262626] overflow-hidden">
+                <div class="px-4 py-2 bg-[#111111] border-b border-[#222222] flex items-center justify-between">
+                  <span class="text-xs font-mono text-neutral-400">leaf.svg</span>
+                  <span class="text-[11px] font-mono text-neutral-600">SVG Markup</span>
+                </div>
+                <!-- EDITABLE FILE CONTENT: Paste your code inside <code> below -->
+                <pre class="p-4 text-xs sm:text-sm font-mono text-neutral-200 overflow-x-auto leading-relaxed"><code id="code-build-3">&lt;svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"&gt;
+  &lt;path d="M25,195 C30,140 55,95 95,55 C75,85 65,115 62,145 Z" fill="#e5e5e5" /&gt;
+&lt;/svg&gt;</code></pre>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. BUILDS SECTION (Kept Clean, All Dates Removed) -->
+      <section id="panel-builds" class="tab-panel space-y-6">
+        <div class="flex items-center justify-between border-b border-[#262626] pb-3">
+          <h2 class="font-blocky text-2xl sm:text-3xl tracking-wide uppercase text-white">Builds</h2>
+          <span class="text-xs font-mono text-neutral-500">selected projects</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Build 1 -->
+          <div class="mono-card p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-neutral-500">
+                <span>WEB APP</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">FernNote</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed">
+                A distraction-free monochrome markdown notepad with ambient rain audio and local auto-save.
+              </p>
+            </div>
+            <div class="flex gap-2 text-[11px] font-mono text-neutral-400">
+              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">HTML</span>
+              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">JS</span>
+            </div>
+          </div>
+
+          <!-- Build 2 -->
+          <div class="mono-card p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-neutral-500">
+                <span>CLI TOOL</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">MonoTask</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed">
+                A lightweight terminal task tracker built in C# for organizing daily study goals cleanly.
+              </p>
+            </div>
+            <div class="flex gap-2 text-[11px] font-mono text-neutral-400">
+              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">C#</span>
+              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">Console</span>
+            </div>
+          </div>
+
+          <!-- Build 3 -->
+          <div class="mono-card p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="text-xs font-mono text-neutral-500">
+                <span>EXPERIMENT</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">Botanica Canvas</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed">
+                Procedural SVG leaf generator that creates unique minimalist plant silhouettes on every click.
+              </p>
+            </div>
+            <div class="flex gap-2 text-[11px] font-mono text-neutral-400">
+              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">SVG</span>
+              <span class="px-2 py-0.5 rounded bg-[#1f1f1f]">Canvas</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // =========================================================
+    // 1. VARIED DYNAMIC TYPEWRITER (Edit phrases below as desired)
+    // =========================================================
+    const phrases = [
+      "Crafting quiet digital spaces & clean code.",
+      "Exploring minimal design, nature & late-night ideas.",
+      "Surrounded by plants, playlists & side projects.",
+      "Building simple things from scratch.",
+      "Always curious, always creating."
+    ];
+
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typedElement = document.getElementById("typed-text");
+
+    function typeLoop() {
+      const currentPhrase = phrases[phraseIndex];
+
+      if (isDeleting) {
+        typedElement.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typedElement.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let delay = isDeleting ? 28 : 55;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        delay = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        delay = 350;
+      }
+
+      setTimeout(typeLoop, delay);
+    }
+
+    // =========================================================
+    // 2. LEFT SLIDE-OUT DRAWER & SECTION NAVIGATION
+    // =========================================================
+    const navDrawer = document.getElementById("nav-drawer");
+    const navBackdrop = document.getElementById("nav-backdrop");
+
+    function openDrawer() {
+      navDrawer.classList.add("open");
+      navBackdrop.classList.add("open");
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.remove("open");
+      navBackdrop.classList.remove("open");
+    }
+
+    function navigateTo(tabName) {
+      // Highlight active drawer tab
+      document.querySelectorAll(".drawer-tab-btn").forEach((btn) => {
+        if (btn.getAttribute("data-tab") === tabName) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+
+      // Switch visible content section
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.remove("active");
+      });
+
+      const targetPanel = document.getElementById(`panel-${tabName}`);
+      if (targetPanel) {
+        targetPanel.classList.add("active");
+      }
+
+      closeDrawer();
+
+      // Smoothly scroll to the content area
+      const contentArea = document.getElementById("content-area");
+      if (contentArea) {
+        contentArea.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    // Close drawer with Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDrawer();
+      }
+    });
+
+    // =========================================================
+    // 2B. BUILDS FILE VIEWER, COPY & DOWNLOAD HELPERS
+    // =========================================================
+    function toggleFileViewer(viewerId, buttonEl) {
+      const viewer = document.getElementById(viewerId);
+      if (!viewer) return;
+
+      const isHidden = viewer.classList.contains("hidden");
+      if (isHidden) {
+        viewer.classList.remove("hidden");
+        buttonEl.textContent = "Hide File";
+      } else {
+        viewer.classList.add("hidden");
+        buttonEl.textContent = "View File";
+      }
+    }
+
+    function copyBuildCode(codeElementId, buttonEl) {
+      const codeEl = document.getElementById(codeElementId);
+      if (!codeEl) return;
+
+      const textToCopy = codeEl.textContent;
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = textToCopy;
+      tempTextArea.style.position = "fixed";
+      tempTextArea.style.opacity = "0";
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+
+      try {
+        document.execCommand("copy");
+        const originalText = buttonEl.textContent;
+        buttonEl.textContent = "Copied";
+        setTimeout(() => {
+          buttonEl.textContent = originalText;
+        }, 1600);
+      } catch (err) {
+        console.error("Copy failed:", err);
+      } finally {
+        document.body.removeChild(tempTextArea);
+      }
+    }
+
+    function downloadBuildFile(codeElementId, fileName) {
+      const codeEl = document.getElementById(codeElementId);
+      if (!codeEl) return;
+
+      const blob = new Blob([codeEl.textContent], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================
+    // 3. SUBTLE DRIFTING BOTANICAL LEAVES CANVAS
+// ... existing code ... -->
